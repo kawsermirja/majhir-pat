@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ভুটভুটি ওয়ে: খাল থেকে বঙ্গোপসাগর</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js CDN -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- উপরের HUD -->
+    <div id="top-hud">
+      <div class="hud-left">
+        <div class="coin-box">🪙 <span id="coin-count">0</span></div>
+        <div class="boat-name" id="active-boat-name">ভুটভুটি</div>
+      </div>
+      <div class="zone-box">
+        <div id="zone-label">খাল ও শাখানদী</div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <div id="distance-label">০ / ১০০০ মি.</div>
+      </div>
+      <button id="shop-btn" class="icon-btn">ডক</button>
+    </div>
+
+    <!-- নিচের টাচ কন্ট্রোল (৯:১৬ মোবাইল) -->
+    <div id="bottom-controls">
+      <button id="btn-left" class="ctrl-btn">&lt;</button>
+      <button id="btn-right" class="ctrl-btn">&gt;</button>
+      <button id="btn-horn" class="ctrl-btn text-btn">হর্ন</button>
+      <button id="btn-brake" class="ctrl-btn text-btn">ব্রেক</button>
+    </div>
+
+    <!-- ট্রিপ শেষ / ডক (নৌকা আপগ্রেড) ওভারলে -->
+    <div id="overlay" class="hidden">
+      <div class="panel">
+        <h2 id="overlay-title">ট্রিপ সম্পন্ন!</h2>
+        <p id="overlay-desc">অর্জিত কয়েন: +<span id="earned-coins">0</span></p>
+        <div id="boat-list"></div>
+        <button id="restart-btn" class="primary-btn">নতুন ট্রিপ শুরু</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/boats.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
